@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Update Instagram feed"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -23,11 +26,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Assemble site
         run: |
           mkdir -p _site
           cp index.html .nojekyll _site/
-          for d in new-homeowner-checklist buyer-due-diligence first-time-buyer-assistance seller-net-sheet closing-costs regions-comparison new-construction-toolkit area-quiz repc-deadline-planner; do
+          for d in new-homeowner-checklist buyer-due-diligence first-time-buyer-assistance seller-net-sheet closing-costs regions-comparison new-construction-toolkit area-quiz repc-deadline-planner instagram; do
             cp -R "$d" _site/
           done
       - name: Setup Pages
