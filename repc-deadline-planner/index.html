@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utah REPC Deadline Planner | Brookhill Real Estate Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Brookhill brand variables, taken from /workspace/brookhill-site-pages/brand-style.md (captured December 30, 2026). */
+  --bh-font-heading: "Jost", Arial, Helvetica, sans-serif;
+  --bh-font-body: "Source Sans 3", Arial, Helvetica, sans-serif;
+  --bh-text: #191817;
+  --bh-heading: #191817;
+  --bh-accent: #C7C1BA;
+  --bh-button-bg: #C7C1BA;
+  --bh-button-text: #262523;
+  --bh-radius: 32px;
+  --bh-bg-tint: #F5F4F3;
+  --bh-max-width: 1392px;
+  --bh-button-bg-hover: #A4A09C;
+  --bh-button-text-hover: #191817;
+  --bh-text-secondary: #3B3937;
+  --bh-border: #E1E1E1;
+  --bh-muted: #575552;
+  --bh-surface: #FFFFFF;
+  --bh-reading-width: 760px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #ffffff; color: var(--bh-text); font-family: var(--bh-font-body); font-size: 18px; line-height: 1.6; }
+.bh-wrap { max-width: min(var(--bh-max-width), var(--bh-reading-width)); margin: 0 auto; padding: 20px 16px 32px; }
+h1, h2, h3 { font-family: var(--bh-font-heading); color: var(--bh-heading); line-height: 1.25; margin: 1.4em 0 0.5em; }
+h1 { font-size: 2.25rem; font-weight: 500; margin-top: 0; }
+h2 { font-size: 1.75rem; font-weight: 500; }
+h3 { font-size: 1.35rem; font-weight: 500; }
+p, li { font-size: 1rem; }
+a { color: var(--bh-text); text-decoration: underline; }
+.bh-btn, button.bh-btn { display: inline-block; background: var(--bh-button-bg); color: var(--bh-button-text); border: 0; border-radius: var(--bh-radius); padding: 8px 16px; font-family: var(--bh-font-body); font-size: 18px; font-weight: 600; line-height: 24px; text-decoration: none; cursor: pointer; margin: 4px 6px 4px 0; }
+.bh-btn.bh-btn-secondary { background: #F0EEED; color: var(--bh-text-secondary); }
+.bh-btn:hover { background: var(--bh-button-bg-hover); color: var(--bh-button-text-hover); }
+.bh-card { background: var(--bh-bg-tint); border-radius: 16px; padding: 16px; margin: 16px 0; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.95rem; }
+th, td { border: 1px solid var(--bh-border); padding: 8px; text-align: left; vertical-align: top; }
+th { background: var(--bh-bg-tint); color: var(--bh-heading); }
+.bh-sources { border-top: 1px solid var(--bh-border); margin-top: 32px; padding-top: 12px; font-size: 0.9rem; }
+.bh-sources li { font-size: 0.9rem; margin-bottom: 4px; }
+.bh-reviewed { color: var(--bh-muted); font-size: 0.9rem; }
+.bh-note { color: var(--bh-muted); font-size: 0.9rem; }
+label { display: block; margin: 10px 0 4px; font-weight: 500; }
+input[type=text], input[type=number], input[type=date], select { width: 100%; padding: 10px; border: 1px solid var(--bh-border); border-radius: 8px; font: inherit; color: var(--bh-text); background: #fff; }
+input[type=checkbox] { width: 18px; height: 18px; margin-right: 8px; accent-color: var(--bh-button-bg); vertical-align: middle; }
+:focus-visible { outline: 2px solid var(--bh-accent); outline-offset: 2px; }
+@media (min-width: 720px) { h1 { font-size: 2.3rem; } .bh-wrap { padding: 32px 24px 48px; } }
+
+
+
+html, body { max-width: 100%; overflow-x: hidden; background: #FFFFFF; }
+body { min-width: 0; }
+.bh-wrap { width: 100%; max-width: 100%; }
+img, svg, video, canvas { max-width: 100%; height: auto; }
+input, select, textarea, button { max-width: 100%; }
+input[type=text], input[type=number], input[type=date], select { min-width: 0; }
+.bh-btn, button.bh-btn { max-width: 100%; white-space: normal; text-align: center; }
+table { width: 100%; max-width: 100%; table-layout: fixed; }
+th, td { overflow-wrap: break-word; word-break: normal; hyphens: manual; }
+.bh-check li, .bh-q label, p, li, a { overflow-wrap: break-word; word-break: normal; }
+@media (max-width: 719px) {
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.35rem; }
+  .bh-wrap { padding: 16px 12px 24px; }
+  table { font-size: 0.82rem; }
+  th, td { padding: 6px 5px; }
+}
+
+</style>
+</head>
+<body>
+<main class="bh-wrap">
+<h1>Utah REPC Deadline Planner</h1>
+<p>Enter the dates written in your contract. The planner lists the contract deadlines in order and estimates the earnest money delivery date from your Acceptance date. Nothing you enter is saved or sent.</p>
+<label for="acc">Acceptance date</label><input type="date" id="acc">
+<label for="sd">Seller Disclosure Deadline</label><input type="date" id="sd">
+<label for="dd">Due Diligence Deadline</label><input type="date" id="dd">
+<label for="ad">Appraisal Deadline</label><input type="date" id="ad">
+<label for="fd">Financing Deadline</label><input type="date" id="fd">
+<label for="st">Settlement Deadline</label><input type="date" id="st">
+<p><button class="bh-btn" type="button" id="go">Show my deadlines</button> <button class="bh-btn bh-btn-secondary" type="button" onclick="window.print()">Print</button></p>
+<div id="out" aria-live="polite"></div>
+<p class="bh-note">Unless your contract says otherwise, performance is required by 5:00 PM Mountain Time on the stated date. If the earnest money delivery, earnest money deposit, or Settlement Deadline falls on a Saturday, Sunday, or legal holiday, performance is required on the next business day. This planner is an estimate and does not check legal holidays. Your contract governs. General information, not legal advice.</p>
+<p class="bh-note">Source: <a href="https://commerce.utah.gov/wp-content/uploads/2023/03/purchase-contract.pdf" target="_blank" rel="noopener">Utah Division of Real Estate, REPC effective November 1, 2026</a>. Last reviewed: December 2026 by Brookhill Real Estate Group.</p>
+</main>
+<script>
+(function(){
+  var fields = [["sd","Seller Disclosure Deadline"],["dd","Due Diligence Deadline"],["ad","Appraisal Deadline"],["fd","Financing Deadline"],["st","Settlement Deadline"]];
+  var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function parse(s){ var p = s.split('-'); return new Date(Date.UTC(+p[0], +p[1]-1, +p[2], 12)); }
+  function iso(d){ return d.toISOString().slice(0,10); }
+  function fmt(d){ return days[d.getUTCDay()] + ', ' + months[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear(); }
+  function addDays(d, n){ var x = new Date(d.getTime()); x.setUTCDate(x.getUTCDate() + n); return x; }
+  function isWeekend(d){ var w = d.getUTCDay(); return w === 0 || w === 6; }
+  function nextWeekday(d){ var x = new Date(d.getTime()); while (isWeekend(x)) x = addDays(x, 1); return x; }
+  document.getElementById('go').addEventListener('click', function(){
+    var rows = [];
+    fields.forEach(function(f){ var v = document.getElementById(f[0]).value; if (v) rows.push({key: f[0], label: f[1], date: parse(v)}); });
+    var acc = document.getElementById('acc').value;
+    var html = '';
+    if (acc) {
+      var a = parse(acc);
+      var em = addDays(a, 4);
+      var msg = '<div class="bh-card"><p><strong>Acceptance:</strong> ' + fmt(a) + '.</p><p><strong>Earnest money delivery:</strong> no later than four calendar days after Acceptance. Counting begins on the day following Acceptance, so the fourth calendar day is ' + fmt(em) + '.';
+      if (isWeekend(em)) {
+        msg += ' Because that day falls on a ' + days[em.getUTCDay()] + ', performance is required on the next business day, ' + fmt(nextWeekday(em)) + ', unless that day is a legal holiday.';
+      } else {
+        msg += ' If that day is a legal holiday, performance is required on the next business day.';
+      }
+      msg += '</p></div>';
+      html += msg;
+    }
+    rows.sort(function(x, y){ return x.date - y.date; });
+    if (rows.length) {
+      html += '<table><thead><tr><th>Deadline</th><th>Date in your contract</th><th>Time</th><th>Weekend note</th></tr></thead><tbody>';
+      rows.forEach(function(r){
+        var note = '';
+        if (r.key === 'st' && isWeekend(r.date)) {
+          note = 'Falls on a ' + days[r.date.getUTCDay()] + '. Performance is required on the next business day, ' + fmt(nextWeekday(r.date)) + ', unless that day is a legal holiday.';
+        } else if (r.key === 'st') {
+          note = 'If this date is a legal holiday, performance is required on the next business day.';
+        } else {
+          note = 'The weekend and legal holiday rule does not apply to this deadline.';
+        }
+        html += '<tr><td>' + r.label + '</td><td>' + fmt(r.date) + '</td><td>5:00 PM Mountain Time, unless your contract says otherwise</td><td>' + note + '</td></tr>';
+      });
+      html += '</tbody></table>';
+    }
+    if (!html) html = '<p>Enter at least one date.</p>';
+    html += '<p class="bh-note">This planner is an estimate. Your contract governs. It does not check legal holidays.</p>';
+    document.getElementById('out').innerHTML = html;
+  });
+})();
+</script>
+<script>
+(function(){
+  function docHeight(){
+    var doc = document.documentElement;
+    var body = document.body;
+    return Math.ceil(Math.max(
+      doc ? doc.scrollHeight : 0,
+      doc ? doc.offsetHeight : 0,
+      body ? body.scrollHeight : 0,
+      body ? body.offsetHeight : 0
+    ));
+  }
+  function send(){
+    if (!window.parent || window.parent === window) return;
+    window.parent.postMessage({type:'brookhill-tool-height', height: docHeight()}, '*');
+  }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  document.addEventListener('click', function(){ setTimeout(send, 0); setTimeout(send, 80); });
+  document.addEventListener('change', function(){ setTimeout(send, 0); setTimeout(send, 80); });
+  document.addEventListener('input', function(){ setTimeout(send, 0); });
+  document.addEventListener('reset', function(){ setTimeout(send, 0); setTimeout(send, 80); });
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(send);
+    if (document.documentElement) ro.observe(document.documentElement);
+    if (document.body) ro.observe(document.body);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(send);
+  setTimeout(send, 40);
+  setTimeout(send, 250);
+  setTimeout(send, 800);
+})();
+</script>
+
+</body>
+</html>
